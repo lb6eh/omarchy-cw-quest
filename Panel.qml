@@ -4,6 +4,7 @@ import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui as Ui
 import "Trainer.js" as Trainer
 
@@ -258,24 +259,24 @@ Ui.Panel {
     contentItem: Text {
       text: control.text
       font: control.font
-      color: control.highlighted ? Color.popups.background : Color.foreground
+      color: control.highlighted ? Commons.Color.popups.background : Commons.Color.foreground
       horizontalAlignment: Text.AlignHCenter
       verticalAlignment: Text.AlignVCenter
       elide: Text.ElideRight
     }
     background: Rectangle {
       radius: Style.cornerRadius
-      color: control.highlighted ? Color.accent : Util.alpha(Color.foreground, control.hovered ? 0.14 : 0.07)
+      color: control.highlighted ? Commons.Color.accent : Util.alpha(Commons.Color.foreground, control.hovered ? 0.14 : 0.07)
       opacity: control.enabled ? 1 : 0.4
       border.width: control.activeFocus ? 2 : 0
-      border.color: Color.accent
+      border.color: Commons.Color.accent
     }
   }
   component Caption: Text {
     Layout.fillWidth: true
     Layout.minimumWidth: 0
     font.family: Style.font.family
-    color: Color.foreground
+    color: Commons.Color.foreground
     font.pixelSize: 13
     wrapMode: Text.WordWrap
   }
@@ -334,7 +335,7 @@ Ui.Panel {
             font.pixelSize: 19
             font.bold: true
             font.letterSpacing: 2
-            color: Color.accent
+            color: Commons.Color.accent
           }
           Caption {
             text: "Small lessons. Stronger signals."
@@ -355,12 +356,12 @@ Ui.Panel {
         Layout.fillWidth: true
         implicitHeight: 4
         radius: 2
-        color: Util.alpha(Color.foreground, 0.08)
+        color: Util.alpha(Commons.Color.foreground, 0.08)
         Rectangle {
           height: parent.height
           width: parent.width * (root.profile.xp % 250) / 250
           radius: 2
-          color: Color.accent
+          color: Commons.Color.accent
         }
       }
       RowLayout {
@@ -396,7 +397,7 @@ Ui.Panel {
       Caption {
         visible: !!root.errorText
         text: root.errorText
-        color: Color.urgent
+        color: Commons.Color.urgent
         Layout.fillWidth: true
       }
       Controls.ScrollView {
@@ -475,7 +476,7 @@ Ui.Panel {
               visible: feedbackTimer.running || (root.round && root.round.done) || root.awaitingNext
               Layout.alignment: Qt.AlignHCenter
               text: feedbackTimer.running ? "✓" : root.round && root.round.done ? root.round.correct * 10 + "%" : root.awaitingNext ? "↺" : "?"
-              color: Color.accent
+              color: Commons.Color.accent
               font.family: Style.font.family
               font.pixelSize: 24
               font.bold: true
@@ -544,7 +545,7 @@ Ui.Panel {
             Text {
               visible: root.progressPage === "achievements"
               text: root.profile.xp + " XP"
-              color: Color.accent
+              color: Commons.Color.accent
               font.family: Style.font.family
               font.pixelSize: 42
               font.bold: true
@@ -589,7 +590,7 @@ Ui.Panel {
                   Layout.fillWidth: true
                   implicitHeight: Math.max(56, achievementText.implicitHeight + 20)
                   radius: Style.cornerRadius
-                  color: Util.alpha(Color.foreground, 0.06)
+                  color: Util.alpha(Commons.Color.foreground, 0.06)
                   Caption {
                     id: achievementText
                     anchors.left: parent.left
@@ -598,7 +599,7 @@ Ui.Panel {
                     anchors.leftMargin: 10
                     anchors.rightMargin: 10
                     text: (parent.modelData.earned ? "★  " : "○  ") + parent.modelData.name + "\n     " + parent.modelData.detail
-                    color: parent.modelData.earned ? Color.accent : Color.foreground
+                    color: parent.modelData.earned ? Commons.Color.accent : Commons.Color.foreground
                     opacity: parent.modelData.earned ? 1 : 0.55
                   }
                 }
@@ -689,7 +690,7 @@ Ui.Panel {
             Caption {
               visible: root.resetDone
               text: "Progress reset. Audio settings kept."
-              color: Color.accent
+              color: Commons.Color.accent
             }
           }
         }
@@ -710,7 +711,7 @@ Ui.Panel {
         cancelReset.forceActiveFocus()
       Rectangle {
         anchors.fill: parent
-        color: Color.popups.background
+        color: Commons.Color.popups.background
       }
       MouseArea {
         anchors.fill: parent
@@ -724,7 +725,7 @@ Ui.Panel {
           text: "ARE YOU SURE?"
           font.bold: true
           font.pixelSize: 18
-          color: Color.urgent
+          color: Commons.Color.urgent
         }
         Caption {
           text: "Reset all lesson progress? This clears XP, medals, achievements, completed quests and statistics. Audio settings will be kept."

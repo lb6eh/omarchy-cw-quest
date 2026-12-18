@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // A stylized tone trace with a subtle visual noise floor between CW pulses.
 Item {
@@ -50,7 +51,7 @@ Item {
       var amplitude = sounding ? Math.min(18, height * 0.32) : 0;
       var cycles = root.frequency / 100;
       var phase = (now - root.startedAt) / 1000 * Math.PI * 8;
-      ctx.strokeStyle = String(Color.accent);
+      ctx.strokeStyle = String(Commons.Color.accent);
       ctx.globalAlpha = sounding ? 1 : 0.35;
       ctx.lineWidth = 2;
       ctx.lineCap = 'round';

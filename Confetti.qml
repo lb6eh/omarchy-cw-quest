@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: root
@@ -23,7 +24,7 @@ Item {
         vx: (Math.random() - 0.5) * 230,
         vy: -100 - Math.random() * 140,
         spin: (Math.random() - 0.5) * 10,
-        color: i % 3 === 0 ? String(Color.accent) : i % 3 === 1 ? '#f5d876' : '#77cbb4',
+        color: i % 3 === 0 ? String(Commons.Color.accent) : i % 3 === 1 ? '#f5d876' : '#77cbb4',
         size: 3 + Math.random() * 3
       });
     }

@@ -7,8 +7,9 @@ Ui.BarWidget {
   moduleName: "lb6eh.cw-quest"
   readonly property bool opened: loader.item ? loader.item.opened : false
   readonly property bool popoutSwitchClosing: loader.item ? loader.item.popoutSwitchClosing : false
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // Keep the cross axis equal to the bar thickness on every edge.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
   function open() {
     if (loader.item)
       loader.item.open();

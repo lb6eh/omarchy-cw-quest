@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import "Trainer.js" as Trainer
 
 ColumnLayout {
@@ -12,21 +13,21 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.minimumWidth: 0
     wrapMode: Text.WordWrap
-    color: Color.foreground
+    color: Commons.Color.foreground
     font.family: Style.font.family
     font.pixelSize: 13
   }
   Label {
     text: "YOUR CW LOGBOOK"
     font.bold: true
-    color: Color.accent
+    color: Commons.Color.accent
   }
   Label {
     text: root.summary.attempts + " characters answered · " + (root.summary.accuracy === null ? "—" : root.summary.accuracy + "%") + " correct\n" + root.summary.correct + " correct · " + root.summary.wrong + " missed\n" + root.summary.plays + " character playbacks"
   }
   Label {
     text: "CW LISTENING TIME\n" + Trainer.formatDuration(root.summary.listeningMs)
-    color: Color.accent
+    color: Commons.Color.accent
   }
   Label {
     text: Trainer.troubleText(root.summary)
@@ -45,7 +46,7 @@ ColumnLayout {
       Layout.fillWidth: true
       implicitHeight: details.implicitHeight + 20
       radius: Style.cornerRadius
-      color: Util.alpha(Color.foreground, 0.06)
+      color: Util.alpha(Commons.Color.foreground, 0.06)
       Label {
         id: details
         anchors.left: parent.left
